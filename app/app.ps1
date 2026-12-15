@@ -500,10 +500,9 @@ function Get-InstalledVersion {
 }
 
 # A clone made with git is updated with git, and a developer can switch the lookup off.
+# Disabled in this test preview build so auto-update does not overwrite the unmerged #252/#265/#266 fixes.
 function Test-UpdateAllowed {
-    if ($env:PS2APP_NO_UPDATE_CHECK -eq '1') { return $false }
-    if (Test-Path -LiteralPath (Join-Path $Root '.git')) { return $false }
-    $true
+    return $false
 }
 
 # The games waiting to be built again after an update: tools\update\rebuild.txt, one game name per line.
